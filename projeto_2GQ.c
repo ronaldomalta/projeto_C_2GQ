@@ -10,7 +10,6 @@ typedef struct {
     int quantidade;
 } Livro;
 
-
 int carregar_livro(Livro livros[]) {
     FILE *arquivo = fopen("livros.txt", "r"); 
     if (arquivo == NULL) {
@@ -26,6 +25,7 @@ int carregar_livro(Livro livros[]) {
     fclose(arquivo);
     return i;
 } 
+
 void adicionar_livro(Livro livros[], int *total) {
     if (*total >= max_livro) {
         printf("\n [erro] a memoria do sistema esta cheia! nao eh possivel adicionar mais livros. \n");
@@ -53,7 +53,6 @@ void adicionar_livro(Livro livros[], int *total) {
     printf("\nlivro cadastrado com sucesso\n");
     printf("total de livros cadastrados: %d\n", *total); 
 }
-
 
 void imprimir_livro(Livro livros[], int total) {
     if (total == 0) {
@@ -88,6 +87,37 @@ void ordenar_e_imprimir(Livro livros[], int total) {
     imprimir_livro(livros, total);
 }
 
+void buscar_livro(Livro livros[], int total) {
+    if (total == 0) {
+        printf("nao possui livro cadastrado para realizar a busca \n");
+        return;
+    }
+
+    int codigo_pesquisa;
+    int encontrado = 0;
+
+    printf("\n ---- BUSCAAR LIVRO POR CODIGO ---\n");
+    printf("Digite o codigo do livro que deseja buscar: ");
+    scanf("%d", &codigo_pesquisa);
+
+    for (int i = 0; i < total; i++) {
+        if (livros[i].codigo == codigo_pesquisa) {
+            printf("\n[LIVRO ENCONTRADO]\n");
+            printf("Codigo: %d\n", livros[i].codigo);
+            printf("Titulo: %s\n", livros[i].titulo);
+            printf("Ano: %d\n", livros[i].ano);
+            printf("Quantidade: %d\n", livros[i].quantidade);
+
+            encontrado = 1;
+            break;
+        }
+    }
+
+    if (encontrado == 0) {
+        printf("\n[AVISO] Livro com o codigo %d nao foi encontrado.\n", codigo_pesquisa);
+    }
+}
+
 int main() { 
     Livro biblioteca[max_livro];
 
@@ -109,6 +139,7 @@ int main() {
                 adicionar_livro(biblioteca, &total_livros);
                 break;
             case 2:
+                buscar_livro(biblioteca, total_livros);
                 break;
             case 3:
                 imprimir_livro(biblioteca, total_livros);

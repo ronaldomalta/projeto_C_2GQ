@@ -32,8 +32,22 @@ int carregar_livro(livro, livro[]){
         while((c= getchar()) != && c != EOF);
 
             printf("digite o Titulo do livro");
-            scanf("%[^\n]",livro[total].titulo);
-            printf("adicione o codigo do livro");
-            scanf()
+            scanf("%[^\n]",livros[*total].titulo);
+
+            printf("adicione o codigo do livro (apenas numeros)");
+            scanf("%d", &livros[*total].codigo);
+
+            printf("adicione o ano do livro");
+            scanf("%d", &livros[*total].ano);
+
+            printf("adicione a quantidade do livro");
+            scanf("%d", &livros[*total].quantidade);
+
+            (*total)++;
+
+            printf("\nlivro cadastrado com sucesso\n");
+            printf("total de livros cadastrados: %d\n", *total)
+
+
     }
 }

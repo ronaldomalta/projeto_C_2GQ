@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#define max_livro[100]
+#define max_livro 100
 
 typedef struct{
     int codigo;
@@ -48,6 +48,17 @@ int carregar_livro(livro, livro[]){
             printf("\nlivro cadastrado com sucesso\n");
             printf("total de livros cadastrados: %d\n", *total)
 
-
     }
+
+        void imprimir_livro(livros[], total){
+            if (total == 0){
+                printf("nao possui livro cadastrado");
+                return;
+            }
+            printf("Codigo | Titulo | Ano | Quantidade");
+
+            for(int i; i<total; i++){
+                printf("%d  | %s  | %d  | %d  ", livros[i].codigo, livros[i].titulo, livros[i].ano, livros[i].quantidade);
+            }
+        }
 }

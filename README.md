@@ -34,4 +34,26 @@ Crie um arquivo chamado `livros.txt` no mesmo diretório do código-fonte. O for
 102;O Alquimista;1988;3
 103;O Senhor dos Aneis;1954;2
 
+Passo 2: Compilar o Código
+Abra o terminal na pasta do projeto e execute o seguinte comando:
+gcc -o biblioteca main.c
+
+Passo 3: Executar o Programa
+No terminal, execute o binário gerado:
+
+Windows:
+biblioteca.exe
+
+Linux / macOS:
+./biblioteca
+
+📝 Formato da Estrutura de Dados
+O sistema utiliza a seguinte definição para o tipo Livro:
+typedef struct {
+    int codigo;
+    char titulo[30];
+    int ano;
+    int quantidade;
+} Livro;
+
 
